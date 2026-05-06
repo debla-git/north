@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>North — A small business-intelligence practice. SF.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #E8E4D8; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1A1816;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: #F2EFE8;
+    box-shadow: 0 0 80px rgba(26, 24, 22, 0.04);
+  }
+  .serif { font-family: 'Fraunces', 'Tiempos Headline', Charter, Georgia, serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .orange { color: #C2410C; }
+  .gray { color: #5C5651; }
+  .muted { color: #8A8580; }
+
+  /* Header */
+  .header {
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.5px solid #D8D2C5;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark { position: relative; width: 22px; height: 22px; }
+  .logo-mark .v { position: absolute; top: 0; left: 50%; width: 1.5px; height: 22px; background: #C2410C; transform: translateX(-50%); }
+  .logo-mark .h { position: absolute; top: 50%; left: 0; width: 22px; height: 1.5px; background: #1A1816; transform: translateY(-50%); }
+  .logo-mark .arrow { position: absolute; top: -3px; left: 50%; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid #C2410C; transform: translateX(-50%); }
+  .logo-name { font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+  .nav { display: flex; gap: 28px; font-size: 14px; color: #5C5651; }
+  .nav .talk { color: #1A1816; font-weight: 500; }
+
+  /* Hero */
+  .hero { padding: 5rem 3rem 4rem; position: relative; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 12px; background: rgba(194, 65, 12, 0.08); border-radius: 999px; font-size: 12px; color: #C2410C; margin-bottom: 2.5rem; font-weight: 500; }
+  .badge .dot { display: inline-block; width: 6px; height: 6px; background: #C2410C; border-radius: 50%; }
+
+  h1.hero-title {
+    font-family: 'Fraunces', 'Tiempos Headline', Charter, Georgia, serif;
+    font-size: 62px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    margin-bottom: 2rem;
+    max-width: 820px;
+    color: #1A1816;
+  }
+  .hero p { font-size: 17px; line-height: 1.55; color: #3D3935; margin-bottom: 1.5rem; max-width: 580px; }
+  .hero p:last-of-type { margin-bottom: 2.5rem; }
+
+  .cta-row { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: #1A1816;
+    color: #F2EFE8;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: -0.005em;
+    font-family: inherit;
+  }
+  .cta-caption { font-size: 13px; color: #5C5651; }
+
+  .coords {
+    position: absolute;
+    top: 5rem;
+    right: 3rem;
+    text-align: right;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: #8A8580;
+    line-height: 1.8;
+  }
+
+  /* Section utilities */
+  .section { padding: 0 3rem; }
+  .section-divided {
+    border-top: 0.5px solid #D8D2C5;
+    padding: 4rem 0 0;
+    margin-top: 1rem;
+  }
+  .eyebrow {
+    font-size: 11px;
+    color: #8A8580;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+  .pull-quote {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 26px;
+    line-height: 1.3;
+    margin-top: 3rem;
+    max-width: 760px;
+    color: #1A1816;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+  }
+  .section-headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 30px;
+    line-height: 1.3;
+    max-width: 720px;
+    color: #1A1816;
+    letter-spacing: -0.022em;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3D3935;
+    max-width: 620px;
+    margin-bottom: 1.25rem;
+  }
+  .section-body:last-of-type { margin-bottom: 0; }
+
+  /* Tuesday questions */
+  .tuesday { padding: 4rem 3rem 0; }
+  .questions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+    max-width: 880px;
+  }
+  .question-quote {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #1A1816;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+  .question-quote em { font-style: italic; }
+
+  /* How we work (AI-native) */
+  .how-we-work { padding: 4rem 3rem 0; }
+
+  /* Industries */
+  .industries { padding: 4rem 3rem 0; }
+  .industries-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: #D8D2C5;
+    border-top: 0.5px solid #D8D2C5;
+    border-bottom: 0.5px solid #D8D2C5;
+    margin-top: 2rem;
+  }
+  .industry-cell {
+    background: #F2EFE8;
+    padding: 1.5rem 1.25rem;
+  }
+  .industry-tag {
+    font-size: 11px;
+    color: #8A8580;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .industry-cell h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    color: #1A1816;
+  }
+  .industry-cell p { font-size: 12px; color: #5C5651; line-height: 1.5; }
+  .also-engaged {
+    margin-top: 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .also-tag {
+    font-size: 11px;
+    color: #8A8580;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+  .also-item { font-size: 14px; color: #3D3935; }
+  .also-sep { color: #B8B0A2; }
+  .industry-disclaimer {
+    font-size: 13px;
+    color: #8A8580;
+    margin: 1.5rem 0 0;
+    max-width: 620px;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* Engagements */
+  .engagements {
+    padding: 4rem 3rem 4rem;
+    background: #EDE9E0;
+    margin-top: 4rem;
+  }
+  .engagements-header { margin-bottom: 2.5rem; }
+  .engagements-header .eyebrow { margin-bottom: 8px; }
+  .engagements-headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    color: #1A1816;
+  }
+  .engagements-sub { font-size: 14px; color: #5C5651; max-width: 520px; line-height: 1.5; }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #D8D2C5;
+  }
+  .tier-card { background: #F2EFE8; padding: 1.75rem; }
+  .tier-card.flagship {
+    background: #1A1816;
+    color: #F2EFE8;
+    position: relative;
+  }
+  .flagship-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 10px;
+    color: #C2410C;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .tier-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .tier-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 32px;
+    color: #C2410C;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .tier-time {
+    font-size: 11px;
+    color: #8A8580;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tier-quote {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #5C5651;
+    margin-bottom: 12px;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+  .flagship .tier-quote { color: #B0AAA0; }
+  .tier-name {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #1A1816;
+    letter-spacing: -0.015em;
+  }
+  .flagship .tier-name { color: #F2EFE8; }
+  .tier-desc { font-size: 13px; color: #5C5651; line-height: 1.55; }
+  .flagship .tier-desc { color: #B0AAA0; }
+
+  /* Data team + first convo */
+  .softer { padding: 4rem 3rem 3rem; }
+  .first-convo { padding: 3rem 3rem 4rem; border-top: 0.5px solid #D8D2C5; }
+  .first-convo .cta-row { margin-top: 2rem; }
+  .form-link { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C5651; }
+
+  /* Footer */
+  .footer {
+    padding: 1.75rem 3rem;
+    border-top: 0.5px solid #D8D2C5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #8A8580;
+  }
+  .footer .copy { font-family: 'JetBrains Mono', monospace; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero, .section, .tuesday, .how-we-work, .industries, .engagements, .softer, .first-convo, .header, .footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    h1.hero-title { font-size: 44px; }
+    .industries-grid { grid-template-columns: 1fr; }
+    .questions-grid { grid-template-columns: 1fr; }
+    .tier-grid { grid-template-columns: 1fr; }
+    .coords { display: none; }
+    .nav { display: none; }
+    .pull-quote { font-size: 20px; }
+    .section-headline, .engagements-headline { font-size: 24px; }
+    .question-quote { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="v"></div>
+        <div class="h"></div>
+        <div class="arrow"></div>
+      </div>
+      <span class="logo-name">North</span>
+    </div>
+    <nav class="nav">
+      <span>Practice</span>
+      <span>Engagements</span>
+      <span>Industries</span>
+      <span>Field Notes</span>
+      <span>Team</span>
+      <span class="talk">Talk &rarr;</span>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">
+      <span class="dot"></span>
+      <span>A small business-intelligence practice. SF.</span>
+    </div>
+
+    <h1 class="hero-title">
+      You don&rsquo;t have a data problem.<br />
+      <span style="font-style: italic; color: #5C5651;">You have a business you can&rsquo;t see clearly.</span>
+    </h1>
+
+    <p>
+      You&rsquo;ve spent the last decade investing in dashboards, warehouses, now AI tools. The tools were never going to be enough.
+      <span class="orange" style="font-weight: 500;">The next decade isn&rsquo;t about more of them.</span>
+    </p>
+
+    <div class="cta-row">
+      <button class="btn-primary">Send your three questions</button>
+      <span class="cta-caption">Five minutes to fill in. Thirty minutes with us after.</span>
+    </div>
+
+    <div class="coords">
+      <div>37.7749&deg; N</div>
+      <div>122.4194&deg; W</div>
+      <div style="margin-top: 6px;">SAN FRANCISCO</div>
+      <div>EST. 2026</div>
+    </div>
+  </section>
+
+  <!-- TUESDAY QUESTIONS -->
+  <section class="tuesday">
+    <div class="section-divided">
+      <div class="eyebrow">QUESTIONS YOU SHOULD BE ABLE TO ANSWER ON A TUESDAY</div>
+      <div class="questions-grid">
+        <p class="question-quote">&ldquo;<em>Why did our gross margin drop two points last quarter?</em>&rdquo;</p>
+        <p class="question-quote">&ldquo;<em>Which 5% of our customers should we be calling this week?</em>&rdquo;</p>
+        <p class="question-quote">&ldquo;<em>What does our top sales rep do that the next ten don&rsquo;t?</em>&rdquo;</p>
+        <p class="question-quote">&ldquo;<em>Where is the next $2M of revenue hiding inside the existing book?</em>&rdquo;</p>
+      </div>
+      <p class="pull-quote">
+        A good analytics practice doesn&rsquo;t hand you cleaner reports. It hands you decisions
+        <span class="orange">&mdash; on demand, plainly said, ready to act on.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK (AI-native section) -->
+  <section class="how-we-work">
+    <div class="section-divided">
+      <div class="eyebrow">HOW WE WORK</div>
+      <p class="section-headline">
+        Our analysts work alongside agents we&rsquo;ve built ourselves.
+        <span class="orange">It is faster, sharper, and harder to do half-correctly.</span>
+      </p>
+      <p class="section-body">
+        Most analytics practices are still running the playbook from the last decade &mdash; ten dashboards, twenty SQL writers, a slide deck at the end. The work we do for clients is the work we use ourselves: agentic systems that find the patterns, draft the analyses, and surface the questions a human should actually look at. The result is fewer people, sharper output, and answers that arrive before the meeting, not three days after.
+      </p>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries">
+    <div class="section-divided">
+      <div class="eyebrow">INDUSTRIES WE&rsquo;VE SERVED</div>
+      <p class="pull-quote" style="margin-top: 0; margin-bottom: 2.5rem;">
+        Two decades of work, across the businesses where data either ran the company
+        <span class="orange">or got in its way.</span>
+      </p>
+      <div class="industries-grid">
+        <div class="industry-cell">
+          <div class="industry-tag">PRIMARY</div>
+          <h4>Enterprise software &amp; SaaS</h4>
+          <p>Customer experience, retention, and revenue analytics at Adobe and AWS. Multi-million-dollar AI programs in production.</p>
+        </div>
+        <div class="industry-cell">
+          <div class="industry-tag">PRIMARY</div>
+          <h4>Cloud &amp; technology services</h4>
+          <p>Voice-of-customer programs, support analytics, and product strategy for global services portfolios.</p>
+        </div>
+        <div class="industry-cell">
+          <div class="industry-tag">PRIMARY</div>
+          <h4>Hardware &amp; devices</h4>
+          <p>Operational analytics for global enterprise programs at Dell. Reporting, KPIs, and performance metrics across multi-region operations.</p>
+        </div>
+      </div>
+      <div class="also-engaged">
+        <span class="also-tag">ALSO ENGAGED IN:</span>
+        <span class="also-item">Financial services</span>
+        <span class="also-sep">&middot;</span>
+        <span class="also-item">PE-backed industrial services</span>
+        <span class="also-sep">&middot;</span>
+        <span class="also-item">Consumer marketplaces</span>
+        <span class="also-sep">&middot;</span>
+        <span class="also-item">Healthcare technology</span>
+      </div>
+      <p class="industry-disclaimer">
+        Two decades of industry experience comes from our partners&rsquo; tenure inside operating companies, not from past client engagements. North as a practice is new. The judgment behind it is not.
+      </p>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS -->
+  <section class="engagements">
+    <div class="engagements-header">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2 class="engagements-headline">
+        Four engagements.
+        <span class="orange">Each starts with a business question, not a system.</span>
+      </h2>
+      <p class="engagements-sub">Pick the one that matches the question on your desk this quarter.</p>
+    </div>
+
+    <div class="tier-grid">
+
+      <div class="tier-card">
+        <div class="tier-meta">
+          <span class="tier-num">01</span>
+          <span class="tier-time">90 days</span>
+        </div>
+        <p class="tier-quote">&ldquo;We&rsquo;re running on instinct. We need to see the business.&rdquo;</p>
+        <h3 class="tier-name">The Operating Picture</h3>
+        <p class="tier-desc">We define the dozen numbers that actually describe how your business is performing this week, this month, this quarter &mdash; and the conversations that should happen around them.</p>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-meta">
+          <span class="tier-num">02</span>
+          <span class="tier-time">6 months</span>
+        </div>
+        <p class="tier-quote">&ldquo;We&rsquo;re changing systems. We can&rsquo;t lose visibility while we do it.&rdquo;</p>
+        <h3 class="tier-name">Continuity Through Change</h3>
+        <p class="tier-desc">CRM cut-overs, platform consolidations, post-acquisition integrations. We keep the business legible to leadership while the plumbing is being rebuilt underneath.</p>
+      </div>
+
+      <div class="tier-card flagship">
+        <span class="flagship-badge">&starf; FLAGSHIP</span>
+        <div class="tier-meta">
+          <span class="tier-num">03</span>
+          <span class="tier-time">per system</span>
+        </div>
+        <p class="tier-quote">&ldquo;We&rsquo;ve been told AI can do this. Nobody has shown us how, in our business.&rdquo;</p>
+        <h3 class="tier-name">AI, Applied To Your Numbers</h3>
+        <p class="tier-desc">A specific decision in your business &mdash; pricing, churn, capacity planning, sales coverage &mdash; rebuilt with AI in the loop. Production-grade. Quietly profitable.</p>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-meta">
+          <span class="tier-num">04</span>
+          <span class="tier-time">6&ndash;12 months</span>
+        </div>
+        <p class="tier-quote">&ldquo;We&rsquo;re betting our 2030 advantage is in the data we capture today.&rdquo;</p>
+        <h3 class="tier-name">The Compounding Asset</h3>
+        <p class="tier-desc">A data foundation that captures the right context now and gets smarter every quarter. The companies that build this in 2026 will not be catchable in 2030.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DATA TEAM SECTION -->
+  <section class="softer">
+    <div class="eyebrow">IF YOU ALREADY HAVE A DATA TEAM</div>
+    <p class="section-headline">
+      We work alongside your team more often than we replace it.
+      <span class="orange">A force multiplier, not a takeover.</span>
+    </p>
+    <p class="section-body">
+      Your team is busy keeping the lights on. They rarely have the bandwidth for the framework rewrite, the AI prototype, or the infrastructure overhaul that leadership keeps asking about. We bring the senior judgment and the focused execution capacity for the work that wouldn&rsquo;t otherwise get done. Your head of data leads. We deliver. The team grows by working with us, not around us.
+    </p>
+  </section>
+
+  <!-- FIRST CONVERSATION -->
+  <section class="first-convo">
+    <div class="eyebrow">HOW THE FIRST CONVERSATION GOES</div>
+    <p class="section-headline">
+      Five minutes to fill in. Thirty minutes with us.
+      <span class="orange">No deck, no diagnostic dance &mdash; we&rsquo;ve already done that part.</span>
+    </p>
+    <p class="section-body">
+      The form asks for the basics: your business, your three hardest questions, the systems where the data sits, who would be on the call. We read it before you arrive. By the time we meet, we&rsquo;re not asking you what your business does &mdash; we&rsquo;re telling you what we&rsquo;d look at first.
+    </p>
+    <p class="section-body">
+      You leave with a one-page picture of how we&rsquo;d find the answers, and a sense of whether we&rsquo;re the right team to do it.
+      <span class="orange" style="font-weight: 500;">If we are, the engagement starts itself. If we are not, you have a useful artifact for whoever you hire next.</span>
+    </p>
+    <div class="cta-row">
+      <button class="btn-primary">Send your three questions</button>
+      <span class="form-link">north.studio/start &middot; 5 minutes</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>San Francisco &middot; debajit@north.studio</span>
+    <span class="copy">&copy; NORTH 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
